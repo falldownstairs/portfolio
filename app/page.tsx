@@ -3,36 +3,52 @@ import { ThemeToggle } from "./theme-toggle";
 
 const projects = [
   {
+    title: "UAS Embedded Subteam Member",
+    description:
+      "I developed firmware for an ESP32 tracker that shares a moving object’s GPS position over LTE and LoRa so a drone can follow it. The firmware keeps reading GPS while handling radio traffic, and simulated peripherals let me test that behavior on a laptop before running it on the device.",
+    stack: ["C++", "Python"],
+    href: "https://ubcuas.com/",
+    image: "/ubc-uas-logo.png",
+    logo: true,
+    info: "UBC UAS",
+    accent: "bg-sky-300/25",
+  },
+  {
     title: "Lumi",
     description:
-      "An alarm clock app that forces you to wake up by ringing continuously until you tap your phone on a physical dock.",
+      "Lumi is an iPhone alarm that keeps ringing until you get up and scan a paired NFC dock. It also blocks selected apps at bedtime and during focus sessions, which can require another dock scan to end early.",
+    stack: ["Swift", "SwiftUI", "Kotlin"],
     href: "https://www.lumialarmclock.com/",
-    image: "/lumi.png",
+    image: "/lumi-website.jpg",
     info: "50+ paying users",
     accent: "bg-cyan-300/25",
   },
   {
     title: "Physics Roadmap",
     description:
-      "Free AP Physics C resource with a clear roadmap covering Mechanics and Electricity & Magnetism.",
+      "A free AP Physics C study platform with interactive roadmaps for Mechanics and Electricity & Magnetism. Students can watch video lessons, answer practice questions with math input, and sign in to save their progress.",
+    stack: ["Next.js", "TypeScript", "Express", "PostgreSQL"],
     href: "https://www.physicsroadmap.com/",
-    image: "/physicsroadmap.png",
-    info: "3000+ MAU",
+    image: "/physics-roadmap-website.jpg",
+    info: "3000+ monthly active users",
     accent: "bg-violet-300/25",
   },
   {
     title: "Quadruped Robot",
     description:
-      "A lightweight robot powered by a Raspberry Pi, giving LLMs access to real-world interactions.",
+      "A lightweight, Raspberry Pi–powered quadruped built to explore how language models could interact with the physical world. A browser dashboard controls its servo-driven legs and facial expressions and shows a live feed from the onboard camera.",
+    stack: ["Python", "FastAPI"],
     href: "https://github.com/falldownstairs/quadruped-robot",
-    image: "/quadruped.png",
+    image: "/quadruped-turn.jpg",
+    video: "/quadruped-turn.mp4",
     info: "Project",
     accent: "bg-emerald-300/25",
   },
   {
     title: "Re-Vision",
     description:
-      "An AI-powered carbon footprint tracker that uses Ray-Ban Meta glasses to automatically track your carbon footprint.",
+      "Re-Vision estimates carbon emissions from daily activities captured by a device camera. It filters out near-duplicate frames before sending them to Gemini, then shows a seven-day emissions trend and lets users ask about it by voice.",
+    stack: ["Next.js", "MongoDB"],
     href: "https://devpost.com/software/re-vision-ujhc19",
     image: "/revision.png",
     info: "Hack the Coast Winner",
@@ -41,10 +57,11 @@ const projects = [
   {
     title: "Handy Andy",
     description:
-      "A mechanical hand that translates speech into American Sign Language.",
+      "A mechanical hand that turns spoken or typed input into American Sign Language gestures. A browser app sends sign commands to an Arduino over serial, and the hand fingerspells words without a programmed sign.",
+    stack: ["C++", "JavaScript"],
     href: "https://github.com/falldownstairs/Handy-Andy",
-    image: "/handy andy.jpg",
-    imagePosition: "object-[center_45%]",
+    image: "/handy-andy-demo.jpg",
+    video: "/handy-andy-demo.mp4",
     info: "Project",
     accent: "bg-rose-300/25",
   },
@@ -56,21 +73,27 @@ function ProjectCard({
   project: (typeof projects)[number];
 }) {
   return (
-    <a
-      className="group block h-full w-full"
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <div className="flex h-full w-full flex-col border border-border/70 bg-[var(--control-bg)] transition-colors hover:border-foreground/20 hover:bg-[var(--project-media)]">
-        <div className="relative aspect-[2/1] overflow-hidden bg-[var(--project-media)]">
-          {project.image ? (
+    <div className="group relative h-full w-full">
+      <div className="flex h-full w-full flex-col border border-border/70 bg-[var(--control-bg)] py-5 transition-colors hover:border-foreground/20 hover:bg-[var(--project-media)] min-[960px]:flex-row-reverse min-[960px]:items-center">
+        <div className="relative aspect-[2/1] overflow-hidden bg-[var(--project-media)] min-[960px]:w-[352px] min-[960px]:shrink-0">
+          {project.video ? (
+            <video
+              aria-label={`${project.title} demo`}
+              className="h-full w-full object-cover"
+              src={project.video}
+              poster={project.image}
+              autoPlay
+              loop
+              muted
+              playsInline
+            />
+          ) : project.image ? (
             <Image
               src={project.image}
-              alt={`${project.title} preview`}
+              alt={project.logo ? "UBC Uncrewed Aircraft Systems logo" : `${project.title} preview`}
               fill
-              sizes="(min-width: 1400px) 408px, (min-width: 1280px) calc((100vw - 176px) / 3), (min-width: 768px) calc((100vw - 152px) / 2), calc(100vw - 48px)"
-              className={`object-cover transition-all duration-300 select-none group-hover:saturate-150 ${project.imagePosition ?? "object-center"}`}
+              sizes="(min-width: 960px) 352px, calc(100vw - 50px)"
+              className={`transition-all duration-300 select-none group-hover:saturate-150 ${project.logo ? "bg-white object-contain px-[8%]" : "object-cover"}`}
             />
           ) : (
             <>
@@ -89,51 +112,44 @@ function ProjectCard({
               </div>
             </>
           )}
-          <div className="absolute left-0 top-0 z-10 h-full w-full bg-[var(--project-overlay)] transition-opacity duration-300 group-hover:opacity-0" />
+          {!project.video && (
+            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-full bg-[var(--project-overlay)] transition-opacity duration-300 group-hover:opacity-0" />
+          )}
         </div>
 
-        <div className="flex flex-1 flex-col p-4">
+        <div className="flex min-w-0 flex-1 flex-col px-4 pt-4 min-[960px]:pt-0">
           <div className="flex items-center justify-between gap-4">
-            <div className="flex min-w-0 items-center gap-2">
-              <h3 className="truncate text-sm">{project.title}</h3>
-              <svg
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0 text-secondary"
-                fill="none"
-                viewBox="0 0 16 16"
+            <h3 className="min-w-0 text-sm">
+              <a
+                className="after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-foreground"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <path
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  d="M5 4h7v7"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  d="m4 12 8-8"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-            <p className="shrink-0 text-right text-sm text-secondary">
+                {project.title}
+              </a>
+            </h3>
+            <p className="max-w-1/2 shrink-0 text-right text-sm text-secondary">
               {project.info}
             </p>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-secondary">
             {project.description}
           </p>
+          <p className="mt-3 text-sm leading-relaxed text-secondary">
+            <span className="mr-2 font-medium text-foreground">Tech stack</span>{" "}
+            {project.stack.join(" · ")}
+          </p>
         </div>
       </div>
-    </a>
+    </div>
   );
 }
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-6 px-6 py-8 md:px-16">
+      <header className="mx-auto flex w-full max-w-[960px] items-center justify-between gap-6 px-6 py-8">
         <nav aria-label="Social links" className="flex items-center gap-6">
           <a
             href="https://github.com/falldownstairs"
@@ -173,21 +189,20 @@ export default function Home() {
         <ThemeToggle />
       </header>
 
-      <main className="mx-auto w-full max-w-[1400px] pb-24">
-        <section aria-label="Introduction" className="w-full px-6 pt-6 md:px-16 md:pt-6">
+      <main className="mx-auto w-full max-w-[960px] pb-24">
+        <section aria-label="Introduction" className="w-full px-6 pt-6">
           <h1 className="text-5xl font-semibold text-foreground">Eric Chen</h1>
           <p className="mt-8 w-full text-lg font-normal leading-tight text-secondary md:text-2xl">
-            Current computer engineering student at the University of British
-            Columbia building{" "}
+            Hi, I&apos;m Eric, a computer engineering student at UBC. I&apos;m interested in{" "}
             <span className="font-medium text-foreground">full-stack applications</span>
             , <span className="font-medium text-foreground">mobile experiences</span>,
-            and <span className="font-medium text-foreground">hardware/embedded projects</span>.
+            and <span className="font-medium text-foreground">robotics</span>.
           </p>
         </section>
 
         <section
           aria-labelledby="projects-heading"
-          className="mt-8 w-full px-6 md:mt-12 md:px-16"
+          className="mt-8 w-full px-6 md:mt-12"
         >
           <h2
             id="projects-heading"
@@ -196,7 +211,7 @@ export default function Home() {
             What I&apos;ve worked on
           </h2>
 
-          <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6">
             {projects.map((project) => (
               <ProjectCard key={project.title} project={project} />
             ))}
