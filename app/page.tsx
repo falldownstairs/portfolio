@@ -196,7 +196,7 @@ export default function Home() {
             Hi, I&apos;m Eric, a computer engineering student at UBC. I&apos;m interested in{" "}
             <span className="font-medium text-foreground">full-stack applications</span>
             , <span className="font-medium text-foreground">mobile experiences</span>,
-            and <span className="font-medium text-foreground">robotics</span>.
+            and <span className="font-medium text-foreground">embedded/hardware projects</span>.
           </p>
         </section>
 
